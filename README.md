@@ -4,9 +4,9 @@
 
 **Free, privacy-first Chrome text tools** for word counting, character counting, case conversion, whitespace cleanup, duplicate-line removal, line sorting, find and replace, and TXT export. Lightweight, offline-first and open source.
 
-[Download latest Chrome package](https://github.com/itspsr/textkit/releases/latest/download/textkit-chrome.zip) · [Install guide](#download-and-install) · [About](#about-textkit) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
+[Download TextKit for Chrome](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) · [Install guide](#download-and-install) · [About](#about-textkit) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
 
-> **Project status:** early open-source MVP. TextKit is not yet published on the Chrome Web Store. Download the ZIP from Releases or load the source folder locally.
+> **Project status:** early open-source MVP. TextKit is not yet published on the Chrome Web Store. Download the current source ZIP and load the extracted extension folder locally.
 
 ## About TextKit
 
@@ -50,8 +50,8 @@ Brand assets: [logo](assets/logo.svg) · [social preview](assets/social-preview.
 
 ## Download and install
 
-1. Open [TextKit Releases](https://github.com/itspsr/textkit/releases).
-2. Download **textkit-chrome.zip** from the latest release.
+1. [Download the current extension source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip).
+2. Locate the downloaded **textkit-main.zip**.
 3. Extract the ZIP into a folder on your computer.
 4. In Chrome, open chrome://extensions.
 5. Turn on **Developer mode**.
