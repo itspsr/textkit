@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL("manifest.json", root), "utf8"));
 assert.equal(manifest.manifest_version, 3);
 assert.ok(manifest.action?.default_popup);
-const required = ["popup.html","popup.js","styles.css","README.md","LICENSE","PRIVACY.md","CONTRIBUTING.md","assets/logo.svg","assets/hero.svg","assets/textkit-loop.svg","assets/social-preview.svg","docs/index.html"];
+const required = ["popup.html","popup.js","styles.css","README.md","LICENSE","PRIVACY.md","CONTRIBUTING.md","assets/logo.svg","assets/hero.svg","assets/textkit-loop.svg","assets/social-preview.svg","assets/textkit-promo.gif","docs/index.html"];
 for (const file of required) assert.ok(existsSync(new URL(file, root)), "Missing: " + file);
 const js = spawnSync(process.execPath, ["--check", new URL("popup.js", root).pathname], {encoding:"utf8"});
 assert.equal(js.status, 0, js.stderr || "popup.js syntax error");
