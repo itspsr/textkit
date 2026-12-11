@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TextKit — Everyday Text Tools",
+  "version": "0.1.0",
+  "description": "A free, offline-first collection of everyday text tools.",
+  "action": {
+    "default_title": "Open TextKit",
+    "default_popup": "popup.html"
+  }
+}
