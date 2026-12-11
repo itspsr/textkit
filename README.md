@@ -12,9 +12,25 @@
 
 TextKit is a small collection of everyday text utilities in one Chrome extension. It is made for students, writers, developers, researchers, editors and professionals who need quick text cleanup without switching websites or pasting private content into online tools.
 
-The current MVP processes text locally in the browser. It does not require an account, API key, backend service or internet connection for its core transformations. TextKit is free and open source under the MIT License.
+The current MVP processes text locally in the browser. It does not require an account, API key, backend service or internet connection for its core transformations. TextKit core is free and the source is available under the MIT License.
 
-## Features
+## TextKit Plus
+
+[Try the interactive demo](https://itspsr.github.io/textkit/demo/) or [download the current source](https://github.com/itspsr/textkit/archive/refs/heads/main.zip). Extract the ZIP and load its manifest folder in Chrome.
+
+| Supporter tool | Example |
+| --- | --- |
+| Excel column formatter | Convert one value per line into a CSV row, JSON array or quoted SQL IN list. Blank rows are skipped. |
+| One-click recipes | Clean and sort a list or join wrapped lines into a paragraph. Preview the recipe, then apply it. |
+| Preview and undo | Inspect a proposed supporter change and restore the original after applying it. |
+| Smart duplicate removal | Treat “Patna” and “ patna ” as one entry and keep the first spelling and order. |
+| Right-click cleanup | Select webpage text and choose **Open selection in TextKit** to edit it in a new tab. |
+
+### Donation unlock
+
+Open **TextKit Plus → Unlock with a Bitcoin donation** in the installed extension. Scan its QR or copy the displayed Bitcoin mainnet address. Donate any amount. Email the installation request ID and transaction ID to the maintainer using the address shown. After manual payment verification and approval, click **Check approval** online once. All five tools then work offline in that Chrome profile. Reinstalling clears local activation. The unlock is an open-source supporter model. [Maintainer approval guide](docs/support/README.md).
+
+## Free features
 
 - **Word counter and character counter:** see word, character and sentence counts, plus estimated reading time.
 - **Case converter:** uppercase, lowercase, title case and sentence case.
@@ -56,7 +72,7 @@ Node.js 18+ is needed only for local validation. The extension itself has no run
 
 Relevant search terms: free Chrome text tools, offline text editor extension, Chrome word counter, character counter extension, case converter, text cleaner, uppercase lowercase converter, remove duplicate lines, sort text lines, find and replace text, privacy-first writing tools, lightweight Chrome productivity extension.
 
-These phrases describe actual product features; no ranking or traffic outcome is guaranteed.
+TextKit Plus also supports Excel column to SQL IN list, column to JSON array, CSV row formatting, case-insensitive duplicate removal and browser selection cleanup.
 
 ## Privacy
 

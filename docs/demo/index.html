@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try TextKit Plus | Excel column to SQL, CSV and JSON</title>
+<meta name="description" content="Try five TextKit Plus workflows with editable examples. Format Excel columns, run cleanup recipes, preview and undo, and remove duplicate lines offline in Chrome.">
+<link rel="canonical" href="https://itspsr.github.io/textkit/demo/"><link rel="stylesheet" href="../site.css">
+<style>main{max-width:780px;margin:auto;padding:24px}label,select,textarea{display:block;width:100%;margin:.6rem 0}textarea,select,button{font:inherit;padding:.7rem;border-radius:8px}textarea{min-height:8rem}button{cursor:pointer}blockquote{user-select:text;margin:1rem 0;padding:1rem;border-left:3px solid #de869f}output{display:block;padding:.7rem 0}</style></head>
+<body><main><a href="../">← TextKit</a><h1>Try TextKit Plus</h1>
+<p>Pick a tool, edit the example, and preview the result.</p>
+<label>Demo <select id="example"><option value="sql">Excel column formatter</option><option value="clean">One-click cleanup recipe</option><option value="paragraph">Join paragraph recipe</option><option value="preview">Preview and undo</option><option value="smart">Smart duplicate removal</option><option value="selection">Right-click selection</option></select></label>
+<div id="formats"><label>Output format <select id="format"><option value="sql">SQL IN list</option><option value="csv">CSV row</option><option value="json">JSON array</option></select></label></div>
+<div id="selection" hidden><p>Select text in the sample below, then right-click it or use the button. This page simulates the installed extension’s context menu.</p><blockquote>Pune, Patna and Mumbai are on the shortlist.</blockquote><button id="capture">Open selection in demo</button></div>
+<label>Original text<textarea id="source"></textarea></label>
+<button id="preview">Preview</button> <button id="apply" disabled>Apply</button> <button id="undo" disabled>Undo</button>
+<label>Preview<textarea id="result" readonly></textarea></label><output id="message" role="status"></output>
+</main><script type="module" src="./demo.mjs"></script></body></html>

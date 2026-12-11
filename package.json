@@ -1,6 +1,6 @@
 {
   "name": "textkit",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Free, offline-first Chrome extension for word counting, text cleanup, case conversion, line sorting and find and replace.",
   "license": "MIT",
@@ -13,14 +13,31 @@
     "url": "https://github.com/itspsr/textkit/issues"
   },
   "keywords": [
-    "chrome-extension", "text-tools", "free-text-tools", "offline-text-tools",
-    "word-counter", "character-counter", "case-converter", "text-cleaner",
-    "duplicate-line-remover", "line-sorter", "find-and-replace",
-    "privacy-first", "manifest-v3", "productivity"
+    "chrome-extension",
+    "text-tools",
+    "free-text-tools",
+    "offline-text-tools",
+    "word-counter",
+    "character-counter",
+    "case-converter",
+    "text-cleaner",
+    "duplicate-line-remover",
+    "line-sorter",
+    "find-and-replace",
+    "privacy-first",
+    "manifest-v3",
+    "productivity",
+    "excel-column-to-sql",
+    "csv-formatter",
+    "json-array",
+    "case-insensitive-deduplication",
+    "text-cleanup-recipes"
   ],
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

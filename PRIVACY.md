@@ -1,16 +1,5 @@
-# TextKit Privacy Statement
+# TextKit privacy
 
-**Last updated:** December 11, 2026
+Text transformations and the demo run in the browser. There are no analytics. Copy and TXT export happen on request. The extension uses the contextMenus and storage permissions. When a supporter opens selected webpage text, TextKit passes it to its editor via temporary browser session storage and removes it after reading. An interrupted handoff can remain until the browser session ends.
 
-TextKit is an offline-first Chrome extension. The current MVP is designed to process the text you enter locally in the extension popup.
-
-- Text entered into the editor is processed in the browser.
-- The current code does not send text to a remote server.
-- The current code does not include analytics, advertising, account registration or tracking.
-- The extension does not intentionally save your text after the popup is closed.
-- Clipboard writing occurs only after you select **Copy result**.
-- A text file is generated locally only after you select **Download .txt**.
-
-The current manifest does not request broad browser permissions or declare remote hosts. No external API key is required. If a future release adds storage, analytics, sync or network features, this statement and the extension disclosures must be updated before release.
-
-Report privacy questions through [GitHub Issues](https://github.com/itspsr/textkit/issues).
+The installation request ID and activation flag stay in the Chrome profile. Clicking Check approval contacts the project's GitHub Pages site with a hashed installation ID. Editor text is never part of this request. GitHub hosts the website and receives ordinary web requests. Donation verification involves a private email to the maintainer with the request ID and Bitcoin transaction ID. Bitcoin transfers are public. Approval records contain hashed identifiers. Wallet and email providers have their own policies.
