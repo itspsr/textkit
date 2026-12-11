@@ -35,6 +35,19 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "./docs"
+          name: pages-${{ github.run_attempt }}
+      - name: Wait for uploaded artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: pages-${{ github.run_attempt }}
+        run: |
+          for attempt in {1..24}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" | jq -e --arg name "$ARTIFACT_NAME" '.artifacts | any(.name == $name)' >/dev/null; then exit 0; fi
+            sleep 5
+          done
+          exit 1
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: pages-${{ github.run_attempt }}
