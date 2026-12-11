@@ -3,7 +3,7 @@
 body{margin:0;width:420px;min-height:560px;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .app{padding:18px}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#873b59,#d17b91);font-weight:800;font-size:20px}
+.brand{display:flex;align-items:center;gap:11px}.brand-logo{width:38px;height:38px;border-radius:10px;flex:none}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#873b59,#d17b91);font-weight:800;font-size:20px}
 h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px}
 .offline{font-size:11px;color:#9dd6ad;background:#1c3025;padding:5px 8px;border-radius:20px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:17px}
