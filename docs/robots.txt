@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itspsr.github.io/textkit/sitemap.xml
