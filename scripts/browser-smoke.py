@@ -22,6 +22,7 @@ if target == "chromium":
 else:
     options = webdriver.FirefoxOptions()
     options.add_argument("-headless")
+    options.add_argument("--remote-allow-system-access")
     uuid = "881d2de1-93c7-45ce-8422-03bcf571587d"
     options.set_preference("extensions.webextensions.uuids", json.dumps({"textkit@itspsr.github.io": uuid}))
     origin = "moz-extension://" + uuid
@@ -29,12 +30,25 @@ else:
 try:
     if target == "firefox":
         driver.install_addon(str(folder.parent / "textkit-firefox.zip"), temporary=True)
-    driver.get(origin + "/popup.html")
+        with driver.context(driver.CONTEXT_CHROME):
+            driver.execute_script("""
+              const win = Services.wm.getMostRecentWindow("navigator:browser");
+              const url = Services.io.newURI(arguments[0]);
+              win.gBrowser.selectedBrowser.loadURI(url, {triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal()});
+            """, origin + "/popup.html")
+    else:
+        driver.get(origin + "/popup.html")
+    driver.implicitly_wait(8)
     driver.find_element(By.ID, "editor").send_keys("Sample text")
     assert driver.find_element(By.ID, "words").text == "2"
     driver.find_element(By.CSS_SELECTOR, ".workspace-link").click()
-    WebDriverWait(driver, 10).until(lambda d: len(d.window_handles) == 2)
-    driver.switch_to.window(driver.window_handles[-1])
+    def switch_to_workspace(browser):
+        for handle in browser.window_handles:
+            browser.switch_to.window(handle)
+            if browser.current_url.endswith("/docs/workbench/index.html"):
+                return True
+        return False
+    WebDriverWait(driver, 12).until(switch_to_workspace)
     Select(driver.find_element(By.ID, "tool")).select_by_value("lists")
     driver.find_element(By.ID, "first").send_keys("Patna\nPune")
     driver.find_element(By.ID, "second").send_keys("Pune")

@@ -92,3 +92,12 @@ document.getElementById("clearBtn").addEventListener("click", () => {
 
 editor.addEventListener("input", updateStats);
 updateStats();
+document.querySelector(".workspace-link").addEventListener("click", async event => {
+  event.preventDefault();
+  const api = globalThis.browser ?? chrome;
+  try {
+    await api.tabs.create({url: api.runtime.getURL("docs/workbench/index.html")});
+  } catch {
+    location.href = "docs/workbench/index.html";
+  }
+});
