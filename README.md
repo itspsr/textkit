@@ -26,7 +26,7 @@ TextKit brings practical text utilities into one lightweight browser popup. It i
 
 ![TextKit product overview](assets/hero.svg)
 
-The animated brand mark is available at [assets/textkit-loop.svg](assets/textkit-loop.svg). It is an animated SVG rather than a GIF, so it stays crisp at any size and is small to load.
+Animated promo: ![Animated TextKit logo and product message](assets/textkit-promo.gif). The scalable animated brand mark is also available at [assets/textkit-loop.svg](assets/textkit-loop.svg).
 
 ## Install
 
