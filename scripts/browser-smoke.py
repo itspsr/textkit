@@ -12,6 +12,7 @@ target = sys.argv[1]
 folder = (Path("dist") / target).resolve()
 if target == "chromium":
     options = webdriver.ChromeOptions()
+    options.add_experimental_option("enableExtensionTargets", True)
     options.binary_location = os.environ["CHROME_BINARY"]
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
@@ -22,11 +23,11 @@ if target == "chromium":
 else:
     options = webdriver.FirefoxOptions()
     options.add_argument("-headless")
-    options.add_argument("--remote-allow-system-access")
+    from selenium.webdriver.firefox.service import Service
     uuid = "881d2de1-93c7-45ce-8422-03bcf571587d"
     options.set_preference("extensions.webextensions.uuids", json.dumps({"textkit@itspsr.github.io": uuid}))
     origin = "moz-extension://" + uuid
-    driver = webdriver.Firefox(options=options)
+    driver = webdriver.Firefox(options=options, service=Service(service_args=["--allow-system-access"]))
 try:
     if target == "firefox":
         driver.install_addon(str(folder.parent / "textkit-firefox.zip"), temporary=True)
