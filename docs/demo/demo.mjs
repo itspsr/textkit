@@ -47,4 +47,10 @@ function capture() {
 sample.oncontextmenu = event => { event.preventDefault(); capture(); };
 el("capture").onmousedown = event => event.preventDefault();
 el("capture").onclick = capture;
-selectDemo();
+function loadExample() {
+  const mode = location.hash.slice(1);
+  if (Object.hasOwn(samples, mode)) el("example").value = mode;
+  selectDemo();
+}
+window.addEventListener("hashchange", loadExample);
+loadExample();

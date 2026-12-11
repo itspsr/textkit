@@ -1,113 +1,63 @@
-# TextKit — Free Offline Text Tools for Chrome
+# TextKit
 
-![TextKit brand](assets/social-preview.svg)
+![TextKit — everyday text tools for Chrome](assets/social-preview.svg)
 
-**Free, privacy-first Chrome text tools** for word counting, character counting, case conversion, whitespace cleanup, duplicate-line removal, line sorting, find and replace, and TXT export. Lightweight, offline-first and open source.
+Clean a pasted list, count words, or turn a spreadsheet column into a SQL list without uploading your text. TextKit runs locally in Chrome and is open source under the MIT license.
 
-[Download TextKit for Chrome](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) · [Install guide](#download-and-install) · [About](#about-textkit) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
+**[Explore the website](https://itspsr.github.io/textkit/) · [Try the interactive demo](https://itspsr.github.io/textkit/demo/) · [Download for Chrome](https://github.com/itspsr/textkit/archive/refs/heads/main.zip)**
 
-> **Project status:** early open-source MVP. TextKit is not yet published on the Chrome Web Store. Download the current source ZIP and load the extracted extension folder locally.
+## See it in action
 
-## About TextKit
+Paste three spreadsheet cells into the **Plus column formatter** and choose your output.
 
-TextKit is a small collection of everyday text utilities in one Chrome extension. It is made for students, writers, developers, researchers, editors and professionals who need quick text cleanup without switching websites or pasting private content into online tools.
+| Pasted column | SQL IN list |
+| --- | --- |
+| Patna<br>Delhi, India<br>O'Brien | `('Patna', 'Delhi, India', 'O''Brien')` |
 
-The current MVP processes text locally in the browser. It does not require an account, API key, backend service or internet connection for its core transformations. TextKit core is free and the source is available under the MIT License.
+![Animated preview of the TextKit extension](assets/textkit-promo.gif)
+
+## Free tools
+
+| Tool | What it does |
+| --- | --- |
+| Text statistics | Count words, characters and sentences as you type. Estimate reading time at 200 words per minute. |
+| Case conversion | Switch between UPPERCASE, lowercase, Title Case and Sentence case. |
+| Whitespace cleanup | Trim each line, collapse repeated spaces and tabs, and reduce extra blank lines. |
+| Duplicate lines | Remove blank lines and repeated lines after trimming. Capitalization matters in the free tool. |
+| Sort and reverse | Sort lines alphabetically, or reverse the characters in the entire text. |
+| Find and replace | Find a literal phrase and replace every matching occurrence. |
+| Copy, export and clear | Copy the result to your clipboard, download a plain-text .txt file, or clear the editor. |
 
 ## TextKit Plus
 
-[Try the interactive demo](https://itspsr.github.io/textkit/demo/) or [download the current source](https://github.com/itspsr/textkit/archive/refs/heads/main.zip). Extract the ZIP and load its manifest folder in Chrome.
-
-| Supporter tool | Example |
-| --- | --- |
-| Excel column formatter | Convert one value per line into a CSV row, JSON array or quoted SQL IN list. Blank rows are skipped. |
-| One-click recipes | Clean and sort a list or join wrapped lines into a paragraph. Preview the recipe, then apply it. |
-| Preview and undo | Inspect a proposed supporter change and restore the original after applying it. |
-| Smart duplicate removal | Treat “Patna” and “ patna ” as one entry and keep the first spelling and order. |
-| Right-click cleanup | Select webpage text and choose **Open selection in TextKit** to edit it in a new tab. |
-
-### Donation unlock
-
-Open **TextKit Plus → Unlock with a Bitcoin donation** in the installed extension. Scan its QR or copy the displayed Bitcoin mainnet address. Donate any amount. Email the installation request ID and transaction ID to the maintainer using the address shown. After manual payment verification and approval, click **Check approval** online once. All five tools then work offline in that Chrome profile. Reinstalling clears local activation. The unlock is an open-source supporter model. [Maintainer approval guide](docs/support/README.md).
-
-## Free features
-
-- **Word counter and character counter:** see word, character and sentence counts, plus estimated reading time.
-- **Case converter:** uppercase, lowercase, title case and sentence case.
-- **Text cleaner:** normalize extra spaces and remove duplicate lines.
-- **Line tools:** reverse text and sort lines alphabetically.
-- **Find and replace:** replace all occurrences of a phrase.
-- **TXT export:** copy transformed text or download a plain-text file.
-- **Offline-first privacy:** no analytics, advertising, remote AI calls or account required in the current MVP.
-
-## Preview
-
-![TextKit extension preview](assets/hero.svg)
-
-![TextKit animated promo](assets/textkit-promo.gif)
-
-Brand assets: [logo](assets/logo.svg) · [social preview](assets/social-preview.svg) · [animated mark](assets/textkit-loop.svg)
+| Supporter tool | What it does | Try it |
+| --- | --- | --- |
+| Excel column formatter | Paste one value per line. Skip blank rows and turn the column into a CSV row, a JSON string array or a quoted SQL IN list. | [Demo](https://itspsr.github.io/textkit/demo/#sql) |
+| Cleanup recipes | Clean and alphabetize a list in one operation, or join wrapped lines into one paragraph. | [Demo](https://itspsr.github.io/textkit/demo/#clean) |
+| Preview and undo | Inspect the proposed result before applying a Plus change. Undo restores the original text. | [Demo](https://itspsr.github.io/textkit/demo/#preview) |
+| Smart duplicate removal | Match lines regardless of case or surrounding spaces. Keep the first spelling and original order. | [Demo](https://itspsr.github.io/textkit/demo/#smart) |
+| Right-click selection | Highlight text on a webpage and choose “Open selection in TextKit” to edit it in a new tab. The web demo simulates that menu. | [Demo](https://itspsr.github.io/textkit/demo/#selection) |
 
 ## Download and install
 
-1. [Download the current extension source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip).
-2. Locate the downloaded **textkit-main.zip**.
-3. Extract the ZIP into a folder on your computer.
-4. In Chrome, open chrome://extensions.
-5. Turn on **Developer mode**.
-6. Select **Load unpacked** and choose the extracted folder.
+1. [Download the current source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) and extract it.
+2. In desktop Chrome, open `chrome://extensions` and enable **Developer mode**.
+3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
+4. Open TextKit from the Extensions menu. The free tools are ready to use.
 
-## Run from source
+### Unlock Plus
 
-Clone or download this repository, then load the project folder containing manifest.json using the same Chrome steps above.
+In the extension, open **TextKit Plus → Unlock with a Bitcoin donation**. Scan the Bitcoin mainnet QR or copy the address, donate any amount, and privately email the installation request ID and transaction ID to the maintainer at the address shown. After manual approval, click **Check approval** online once. Plus then works offline in that Chrome profile. Reinstalling clears the local activation. [Maintainer approval guide](docs/support/README.md)
 
-    git clone https://github.com/itspsr/textkit.git
-    cd textkit
-    npm test
-    npm run check
+## Privacy and development
 
-Node.js 18+ is needed only for local validation. The extension itself has no runtime npm dependencies and requires no build step.
+Editor text stays in your browser. The approval check sends a hashed installation ID to the project website. [Privacy details](PRIVACY.md)
 
-## SEO keywords
+The extension uses Manifest V3 and has no build step or runtime npm dependencies. To validate a checkout with Node.js 18 or newer:
 
-Relevant search terms: free Chrome text tools, offline text editor extension, Chrome word counter, character counter extension, case converter, text cleaner, uppercase lowercase converter, remove duplicate lines, sort text lines, find and replace text, privacy-first writing tools, lightweight Chrome productivity extension.
+```sh
+npm test
+npm run check
+```
 
-TextKit Plus also supports Excel column to SQL IN list, column to JSON array, CSV row formatting, case-insensitive duplicate removal and browser selection cleanup.
-
-## Privacy
-
-Text transformations run locally in the extension popup. The current MVP does not include analytics, advertising, account registration, remote scripts or network transmission of entered text. Clipboard writing and TXT download happen only when you choose those actions.
-
-Read the full [TextKit Privacy Statement](PRIVACY.md).
-
-## Roadmap
-
-- [x] Core text statistics and transformations
-- [x] Find and replace, copy and TXT export
-- [x] Automated validation and tests
-- [x] Logo, preview artwork and animated promo
-- [x] GitHub Actions package build
-- [ ] Keyboard shortcuts
-- [ ] Optional saved snippets using local-only storage
-- [ ] Import/export preferences
-- [ ] Accessibility and cross-browser testing
-- [ ] Chrome Web Store publication after testing and review
-
-Roadmap items are planned, not current features or guarantees.
-
-## Contributing
-
-Bug reports, documentation improvements and pull requests are welcome. Keep the extension privacy-first and dependency-light. Do not add analytics, remote code or network transmission of user text. Run npm test and npm run check before submitting changes.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Project links
-
-- Website: https://itspsr.github.io/textkit/
-- Source code: https://github.com/itspsr/textkit
-- Releases: https://github.com/itspsr/textkit/releases
-- Issues: https://github.com/itspsr/textkit/issues
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+[Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/itspsr/textkit/issues) · [MIT license](LICENSE)
