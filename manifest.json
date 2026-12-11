@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TextKit \u2014 Everyday Text Tools",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Free offline text tools: word counter, character counter, case converter, text cleaner, line sorter and find & replace.",
   "action": {
     "default_title": "Open TextKit",
@@ -12,6 +12,20 @@
     "storage"
   ],
   "background": {
-    "service_worker": "assets/background.js"
+    "service_worker": "assets/background.js",
+    "scripts": [
+      "assets/background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "textkit@itspsr.github.io",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
   }
 }

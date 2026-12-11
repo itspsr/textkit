@@ -3,9 +3,10 @@ const byId = id => document.getElementById(id);
 const editor = byId("editor");
 const selectionKey = location.hash.slice(1);
 if (/^selection-[\da-f-]{36}$/.test(selectionKey)) {
-  const data = await chrome.storage.session.get(selectionKey);
+  const api = globalThis.browser ?? chrome;
+  const data = await api.storage.session.get(selectionKey);
   editor.value = data[selectionKey] || "";
-  await chrome.storage.session.remove(selectionKey);
+  await api.storage.session.remove(selectionKey);
   history.replaceState(null, "", location.pathname);
   updateStats();
 }

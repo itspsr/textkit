@@ -2,14 +2,14 @@
 
 <h1 align="center">TextKit</h1>
 
-<p align="center">Offline text cleanup and spreadsheet column formatting for Chrome.</p>
+<p align="center">Offline text cleanup and spreadsheet column formatting for desktop browsers.</p>
 
 <p align="center">
   <a href="https://github.com/itspsr/textkit/actions/workflows/ci.yml"><img src="https://github.com/itspsr/textkit/actions/workflows/ci.yml/badge.svg" alt="TextKit automated checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-82536f" alt="MIT license"></a>
 </p>
 
-<p align="center"><a href="https://itspsr.github.io/textkit/demo/"><strong>Try the interactive demo</strong></a> · <a href="#install-in-chrome">Install in Chrome</a> · <a href="https://itspsr.github.io/textkit/">Website</a></p>
+<p align="center"><a href="https://itspsr.github.io/textkit/demo/"><strong>Try the interactive demo</strong></a> · <a href="#browser-support-and-installation">Install for your browser</a> · <a href="https://itspsr.github.io/textkit/">Website</a></p>
 
 ![TextKit product illustration showing live text counts and quick editing actions](assets/hero.svg)
 
@@ -49,12 +49,32 @@ Paste one cell per line. The formatter skips blank rows and handles punctuation 
 | Smart duplicate removal | Match lines regardless of case or surrounding spaces. Keep the first spelling and original order. | [Demo](https://itspsr.github.io/textkit/demo/#smart) |
 | Right-click selection | Highlight text on a webpage and choose “Open selection in TextKit” to edit it in a new tab. The web demo simulates that menu. | [Demo](https://itspsr.github.io/textkit/demo/#selection) |
 
-## Install in Chrome
+## Text workspace
 
-1. [Download the source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) and extract it.
-2. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
-3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
-4. Open **TextKit** from the Extensions menu. To edit text already on a webpage, highlight it and choose **Open selection in TextKit** from the right-click menu.
+Open **Open text workspace** in the popup or try the tools in your browser.
+
+| Tool | What it does | Open |
+| --- | --- | --- |
+| Compare two texts | Align revisions side by side with added, removed and changed lines. Optionally ignore case and extra spaces. | [Try](https://itspsr.github.io/textkit/workbench/#diff) |
+| Compare two lists | Copy the first-only, second-only or shared entries. | [Try](https://itspsr.github.io/textkit/workbench/#lists) |
+| Extract a spreadsheet column | Paste a table, select a header and export that column as lines, CSV, JSON or SQL. | [Try](https://itspsr.github.io/textkit/workbench/#column) |
+| Build a cleanup recipe | Append trim, smart dedupe, sort and lowercase steps in your preferred order. Save a sequence locally. | [Try](https://itspsr.github.io/textkit/workbench/#recipe) |
+| Mask contact details | Preview common email and phone matches, review them, and copy the masked text. | [Try](https://itspsr.github.io/textkit/workbench/#mask) |
+| Open a local file | Drop or pick a TXT, CSV or TSV file, edit it in the workspace and download the result. | [Try](https://itspsr.github.io/textkit/workbench/#file) |
+
+## Browser support and installation
+
+<img src="docs/media/browsers/chrome.png" alt="Chrome" width="36" height="36"> <img src="docs/media/browsers/edge.png" alt="Edge" width="36" height="36"> <img src="docs/media/browsers/brave.png" alt="Brave" width="36" height="36"> <img src="docs/media/browsers/opera.png" alt="Opera" width="36" height="36"> <img src="docs/media/browsers/vivaldi.png" alt="Vivaldi" width="36" height="36"> <img src="docs/media/browsers/firefox.png" alt="Firefox" width="36" height="36"> <img src="docs/media/browsers/safari.png" alt="Safari" width="36" height="36">
+
+| Desktop target | Installation |
+| --- | --- |
+| Chrome, Edge, Brave, Opera, Vivaldi (Chromium 121+) | Extract the source ZIP, open the browser’s extensions manager, enable Developer mode and choose **Load unpacked**. Select the folder containing `manifest.json`. |
+| Firefox 121+ | At `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted `manifest.json`. This development installation lasts until Firefox restarts. |
+| Safari on Mac | With Python 3 and Xcode installed, run `python3 scripts/package.py safari`, then `xcrun safari-web-extension-converter dist/safari`. Open the generated project in Xcode, configure signing and build it for your Mac. Enable TextKit in Safari’s extension settings. |
+
+[Download source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) · [Open the web workspace](https://itspsr.github.io/textkit/workbench/)
+
+The web workspace also works independently of extension installation. Right-click capture belongs to the installed extension. Safari requires an Apple build; the source ZIP is not a signed app. Browser marks belong to their respective owners. [Logo source](https://github.com/alrra/browser-logos).
 
 ## Privacy
 

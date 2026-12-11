@@ -23,3 +23,23 @@ jobs:
         run: npm test
       - name: Validate extension files
         run: npm run check
+
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [chromium, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.target == 'chromium'
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-chromedriver: true
+      - run: python3 -m pip install selenium
+      - run: python3 scripts/package.py ${{ matrix.target }}
+      - run: python3 scripts/browser-smoke.py ${{ matrix.target }}
+        env:
+          CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}

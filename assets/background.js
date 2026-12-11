@@ -1,15 +1,17 @@
+const api = globalThis.browser ?? chrome;
+const menus = api.contextMenus ?? api.menus;
 const menu = "textkit-selection";
-chrome.runtime.onInstalled.addListener(async () => {
-  await chrome.contextMenus.removeAll();
-  chrome.contextMenus.create({id: menu, title: "Open selection in TextKit", contexts: ["selection"]});
+api.runtime.onInstalled.addListener(async () => {
+  await menus.removeAll();
+  menus.create({id: menu, title: "Open selection in TextKit", contexts: ["selection"]});
 });
-chrome.contextMenus.onClicked.addListener(async info => {
+menus.onClicked.addListener(async info => {
   if (info.menuItemId !== menu) return;
   let hash = "";
   if (info.selectionText) {
     const key = "selection-" + crypto.randomUUID();
-    await chrome.storage.session.set({[key]: info.selectionText});
+    await api.storage.session.set({[key]: info.selectionText});
     hash = "#" + key;
   }
-  await chrome.tabs.create({url: chrome.runtime.getURL("popup.html") + hash});
+  await api.tabs.create({url: api.runtime.getURL("popup.html") + hash});
 });

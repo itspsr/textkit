@@ -21,15 +21,16 @@ jobs:
           node-version: 20
       - run: npm test
       - run: npm run check
-      - name: Create Chrome extension ZIP
+      - name: Build browser bundles
         run: |
-          mkdir -p dist
-          zip -r dist/textkit-chrome.zip manifest.json popup.html popup.js styles.css assets
-          unzip -l dist/textkit-chrome.zip
+          python3 scripts/package.py chromium
+          python3 scripts/package.py firefox
+          python3 scripts/package.py safari
+          cp dist/textkit-chromium.zip dist/textkit-chrome.zip
       - uses: actions/upload-artifact@v4
         with:
           name: textkit-chrome
-          path: dist/textkit-chrome.zip
+          path: dist/*.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -48,4 +49,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ github.ref_name }}
-        run: gh release create "$TAG_NAME" dist/textkit-chrome.zip --title "TextKit $TAG_NAME" --generate-notes
+        run: gh release create "$TAG_NAME" dist/*.zip --title "TextKit $TAG_NAME" --generate-notes
