@@ -1,0 +1,33 @@
+{
+  "name": "textkit",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Free, offline-first text tools for Chrome.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itspsr/textkit.git"
+  },
+  "homepage": "https://itspsr.github.io/textkit/",
+  "bugs": {
+    "url": "https://github.com/itspsr/textkit/issues"
+  },
+  "keywords": [
+    "chrome-extension",
+    "text-tools",
+    "word-counter",
+    "character-counter",
+    "case-converter",
+    "text-cleaner",
+    "offline",
+    "privacy",
+    "manifest-v3"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
