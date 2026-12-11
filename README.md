@@ -1,34 +1,45 @@
-# TextKit
+<p align="center"><img src="assets/logo.svg" alt="TextKit logo" width="64" height="64"></p>
 
-![TextKit — everyday text tools for Chrome](assets/social-preview.svg)
+<h1 align="center">TextKit</h1>
 
-Clean a pasted list, count words, or turn a spreadsheet column into a SQL list without uploading your text. TextKit runs locally in Chrome and makes every tool available for free under the MIT license.
+<p align="center">Offline text cleanup and spreadsheet column formatting for Chrome.</p>
 
-**[Explore the website](https://itspsr.github.io/textkit/) · [Try the interactive demo](https://itspsr.github.io/textkit/demo/) · [Download for Chrome](https://github.com/itspsr/textkit/archive/refs/heads/main.zip)**
+<p align="center">
+  <a href="https://github.com/itspsr/textkit/actions/workflows/ci.yml"><img src="https://github.com/itspsr/textkit/actions/workflows/ci.yml/badge.svg" alt="TextKit automated checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-82536f" alt="MIT license"></a>
+</p>
 
-## See it in action
+<p align="center"><a href="https://itspsr.github.io/textkit/demo/"><strong>Try the interactive demo</strong></a> · <a href="#install-in-chrome">Install in Chrome</a> · <a href="https://itspsr.github.io/textkit/">Website</a></p>
 
-Paste three spreadsheet cells into the **column formatter** and choose your output.
+![TextKit product illustration showing live text counts and quick editing actions](assets/hero.svg)
 
-| Pasted column | SQL IN list |
+TextKit turns a copied column into a SQL list, removes duplicate lines from a shortlist, or joins wrapped text into a paragraph. Every tool is free, and editing runs locally in your browser.
+
+## From spreadsheet to SQL, CSV or JSON
+
+Paste one cell per line. The formatter skips blank rows and handles punctuation according to the selected format. Preview the result before applying it, or undo the change to recover your original column.
+
+![Animated example cycling through SQL, CSV and JSON outputs for the same three spreadsheet cells](docs/media/column-formats.gif)
+
+| Format | Output for the example above |
 | --- | --- |
-| Patna<br>Delhi, India<br>O'Brien | `('Patna', 'Delhi, India', 'O''Brien')` |
+| SQL IN list | `('Patna', 'Delhi, India', 'O''Brien')` |
+| CSV row | `Patna,"Delhi, India",O'Brien` |
+| JSON array | `["Patna","Delhi, India","O'Brien"]` |
 
-![Animated preview of the TextKit extension](assets/textkit-promo.gif)
-
-## Free tools
+## Everyday tools
 
 | Tool | What it does |
 | --- | --- |
 | Text statistics | Count words, characters and sentences as you type. Estimate reading time at 200 words per minute. |
 | Case conversion | Switch between UPPERCASE, lowercase, Title Case and Sentence case. |
 | Whitespace cleanup | Trim each line, collapse repeated spaces and tabs, and reduce extra blank lines. |
-| Duplicate lines | Remove blank lines and repeated lines after trimming. Capitalization matters in the free tool. |
+| Duplicate lines | Remove blank lines and repeated lines after trimming. Matching is case-sensitive. |
 | Sort and reverse | Sort lines alphabetically, or reverse the characters in the entire text. |
 | Find and replace | Find a literal phrase and replace every matching occurrence. |
 | Copy, export and clear | Copy the result to your clipboard, download a plain-text .txt file, or clear the editor. |
 
-## Formatting and cleanup workflows
+## Formatting workflows
 
 | Tool | What it does | Try it |
 | --- | --- | --- |
@@ -38,25 +49,29 @@ Paste three spreadsheet cells into the **column formatter** and choose your outp
 | Smart duplicate removal | Match lines regardless of case or surrounding spaces. Keep the first spelling and original order. | [Demo](https://itspsr.github.io/textkit/demo/#smart) |
 | Right-click selection | Highlight text on a webpage and choose “Open selection in TextKit” to edit it in a new tab. The web demo simulates that menu. | [Demo](https://itspsr.github.io/textkit/demo/#selection) |
 
-## Download and install
+## Install in Chrome
 
-1. [Download the current source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) and extract it.
-2. In desktop Chrome, open `chrome://extensions` and enable **Developer mode**.
-3. Select **Load unpacked** and choose the extracted folder containing `manifest.json`.
-4. Open TextKit from the Extensions menu. All tools are ready to use.
+1. [Download the source ZIP](https://github.com/itspsr/textkit/archive/refs/heads/main.zip) and extract it.
+2. Open `chrome://extensions` in desktop Chrome and enable **Developer mode**.
+3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
+4. Open **TextKit** from the Extensions menu. To edit text already on a webpage, highlight it and choose **Open selection in TextKit** from the right-click menu.
 
-## Privacy and development
+## Privacy
 
-Editor text stays in your browser. [Privacy details](PRIVACY.md)
+The extension processes editor text locally. Right-click selections pass through temporary browser session storage so the editor can open them in a new tab. TextKit removes the stored selection after the editor reads it. [Read the privacy statement](PRIVACY.md).
 
-The extension uses Manifest V3 and has no build step or runtime npm dependencies. To validate a checkout with Node.js 18 or newer:
+## Development
+
+TextKit uses Manifest V3, vanilla JavaScript and CSS. The extension loads directly from the repository. Use Node.js 18 or later to run the tests and project checks.
 
 ```sh
+git clone https://github.com/itspsr/textkit.git
+cd textkit
 npm test
 npm run check
 ```
 
-[Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/itspsr/textkit/issues) · [MIT license](LICENSE)
+[Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/itspsr/textkit/issues) · [MIT license](LICENSE)
 
 ## Optional donation
 
