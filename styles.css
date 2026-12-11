@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#151116;--panel:#211922;--panel2:#2b202c;--line:#403342;--text:#f7eff7;--muted:#b7a9b9;--accent:#b85b78;--accent2:#e08aa2}
+body{margin:0;width:420px;min-height:560px;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{padding:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#873b59,#d17b91);font-weight:800;font-size:20px}
+h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px}
+.offline{font-size:11px;color:#9dd6ad;background:#1c3025;padding:5px 8px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:17px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center}
+.stats strong{display:block;font-size:17px}.stats span{font-size:10px;color:var(--muted)}
+.field-label,.section-heading{display:block;font-weight:650;margin:12px 0 7px}
+textarea,input{width:100%;border:1px solid var(--line);background:#1c171f;color:var(--text);border-radius:9px;padding:10px;font:inherit;outline:none}
+textarea{height:116px;resize:vertical;line-height:1.5}textarea:focus,input:focus{border-color:var(--accent2)}
+.section-heading{display:flex;justify-content:space-between;margin-top:15px}.hint{font-size:11px;color:var(--muted);font-weight:400}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+button{border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);padding:9px 8px;font-weight:600;font-size:11px;cursor:pointer}
+button:hover{border-color:var(--accent2);background:#382635}
+.replace-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}.replace-row input{min-width:0}
+.secondary{background:transparent}.full{width:100%;margin-top:7px}.danger{color:#f2a5ad;background:transparent}
+footer{display:flex;gap:7px;margin-top:14px}footer button{flex:1}
+.status{font-size:10px;color:var(--muted);text-align:center;margin:12px 0 0}
