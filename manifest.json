@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TextKit \u2014 Everyday Text Tools",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Free offline text tools: word counter, character counter, case converter, text cleaner, line sorter and find & replace.",
   "action": {
     "default_title": "Open TextKit",

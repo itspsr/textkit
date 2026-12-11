@@ -5,9 +5,8 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 chrome.contextMenus.onClicked.addListener(async info => {
   if (info.menuItemId !== menu) return;
-  const {supporter} = await chrome.storage.local.get("supporter");
-  let hash = "#support";
-  if (supporter && info.selectionText) {
+  let hash = "";
+  if (info.selectionText) {
     const key = "selection-" + crypto.randomUUID();
     await chrome.storage.session.set({[key]: info.selectionText});
     hash = "#" + key;

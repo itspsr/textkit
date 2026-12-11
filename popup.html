@@ -43,17 +43,9 @@
     <button class="secondary full" id="replaceBtn">Replace all</button>
 
     <section id="support">
-      <h2>TextKit Plus</h2>
+      <h2>Formatting and cleanup</h2>
       <a href="https://itspsr.github.io/textkit/demo/" target="_blank" rel="noopener">Try all five features</a>
-      <details id="donation"><summary>Unlock with a Bitcoin donation</summary>
-        <p>Donate any amount on Bitcoin mainnet. Approval is manual. Keep this extension installed until activation.</p>
-        <img src="assets/support.png" alt="Bitcoin donation QR code" width="150" height="150">
-        <p><a href="bitcoin:bc1qgragphxhay3882rktetftvtkwejewskmaxtj64">bc1qgragphxhay3882rktetftvtkwejewskmaxtj64</a></p>
-        <p>Email your request ID and transfer ID privately to <a href="mailto:itspsr0107@gmail.com">itspsr0107@gmail.com</a>. After approval, check here once online.</p>
-        <label>Request ID <input id="requestId" readonly></label>
-        <button id="activate">Check approval</button>
-      </details>
-      <fieldset disabled id="plus"><legend>Supporter tools</legend>
+      <fieldset><legend>Formatting tools</legend>
         <label for="mode">Column format or cleanup recipe</label>
         <select id="mode"><option value="csv">Column → CSV row</option><option value="json">Column → JSON array</option><option value="sql">Column → SQL IN list</option><option value="clean">Recipe · Clean and sort list</option><option value="paragraph">Recipe · Join paragraph</option><option value="smart">Smart dedupe · Keep first spelling</option></select>
         <button id="preview">Preview change</button>
@@ -70,6 +62,6 @@
     <p id="status" class="status" role="status" aria-live="polite">Your text stays in this browser popup. Nothing is uploaded.</p>
   </main>
   <script src="popup.js"></script>
-<script type="module" src="assets/plus.mjs"></script>
+<script type="module" src="assets/formatting.mjs"></script>
 </body>
 </html>

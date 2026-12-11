@@ -1,6 +1,6 @@
 {
   "name": "textkit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Free, offline-first Chrome extension for word counting, text cleanup, case conversion, line sorting and find and replace.",
   "license": "MIT",
