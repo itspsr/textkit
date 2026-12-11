@@ -2,83 +2,94 @@
 
 ![TextKit brand](assets/social-preview.svg)
 
-**A fast, private, offline-first Chrome extension for everyday text editing.** Count words and characters, change letter case, clean whitespace, sort or deduplicate lines, find and replace text, and export plain text — without an account or internet connection.
+**Free, privacy-first Chrome text tools** for word counting, character counting, case conversion, whitespace cleanup, duplicate-line removal, line sorting, find and replace, and TXT export. Lightweight, offline-first and open source.
 
-[Install locally](#install) · [Features](#features) · [Privacy](#privacy) · [Roadmap](#roadmap) · [Contribute](#contributing)
+[Download latest Chrome package](https://github.com/itspsr/textkit/releases/latest/download/textkit-chrome.zip) · [Install guide](#download-and-install) · [About](#about-textkit) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md)
 
-> TextKit is an early open-source project. It is not yet published on the Chrome Web Store. Please test it locally before relying on it.
+> **Project status:** early open-source MVP. TextKit is not yet published on the Chrome Web Store. Download the ZIP from Releases or load the source folder locally.
 
 ## About TextKit
 
-TextKit brings practical text utilities into one lightweight browser popup. It is designed for writers, students, developers, researchers, and anyone who regularly edits text. The core tools run locally in your browser: your text is not sent to a server.
+TextKit is a small collection of everyday text utilities in one Chrome extension. It is made for students, writers, developers, researchers, editors and professionals who need quick text cleanup without switching websites or pasting private content into online tools.
+
+The current MVP processes text locally in the browser. It does not require an account, API key, backend service or internet connection for its core transformations. TextKit is free and open source under the MIT License.
 
 ## Features
 
-- **Text statistics:** word, character and sentence counts, plus estimated reading time.
-- **Case conversion:** uppercase, lowercase, title case and sentence case.
-- **Text cleanup:** normalize extra spaces and remove duplicate lines.
-- **Line utilities:** reverse text and sort lines alphabetically.
+- **Word counter and character counter:** see word, character and sentence counts, plus estimated reading time.
+- **Case converter:** uppercase, lowercase, title case and sentence case.
+- **Text cleaner:** normalize extra spaces and remove duplicate lines.
+- **Line tools:** reverse text and sort lines alphabetically.
 - **Find and replace:** replace all occurrences of a phrase.
-- **Export:** copy the result or download a plain-text file.
-- **Offline-first:** no account, API key, backend or analytics required.
+- **TXT export:** copy transformed text or download a plain-text file.
+- **Offline-first privacy:** no analytics, advertising, remote AI calls or account required in the current MVP.
 
 ## Preview
 
-![TextKit product overview](assets/hero.svg)
+![TextKit extension preview](assets/hero.svg)
 
-Animated promo: ![Animated TextKit logo and product message](assets/textkit-promo.gif). The scalable animated brand mark is also available at [assets/textkit-loop.svg](assets/textkit-loop.svg).
+![TextKit animated promo](assets/textkit-promo.gif)
 
-## Install
+Brand assets: [logo](assets/logo.svg) · [social preview](assets/social-preview.svg) · [animated mark](assets/textkit-loop.svg)
 
-1. Download this repository as a ZIP and extract it, or clone it: git clone https://github.com/itspsr/textkit.git
-2. Open Chrome and visit chrome://extensions.
-3. Enable **Developer mode**.
-4. Click **Load unpacked**.
-5. Select the extracted project folder containing manifest.json.
+## Download and install
 
-## Development
+1. Open [TextKit Releases](https://github.com/itspsr/textkit/releases).
+2. Download **textkit-chrome.zip** from the latest release.
+3. Extract the ZIP into a folder on your computer.
+4. In Chrome, open chrome://extensions.
+5. Turn on **Developer mode**.
+6. Select **Load unpacked** and choose the extracted folder.
 
-Requirements: Node.js 18+ (only for local validation; the extension itself has no runtime dependencies).
+## Run from source
 
+Clone or download this repository, then load the project folder containing manifest.json using the same Chrome steps above.
+
+    git clone https://github.com/itspsr/textkit.git
+    cd textkit
     npm test
     npm run check
 
-No build step or package installation is required for the extension. The package scripts use Node's built-in modules only.
+Node.js 18+ is needed only for local validation. The extension itself has no runtime npm dependencies and requires no build step.
+
+## SEO keywords
+
+Relevant search terms: free Chrome text tools, offline text editor extension, Chrome word counter, character counter extension, case converter, text cleaner, uppercase lowercase converter, remove duplicate lines, sort text lines, find and replace text, privacy-first writing tools, lightweight Chrome productivity extension.
+
+These phrases describe actual product features; no ranking or traffic outcome is guaranteed.
 
 ## Privacy
 
-- Text transformations run locally in the extension popup.
-- No analytics, advertising, accounts, remote scripts, or API calls are included.
-- Text is not intentionally persisted by the extension.
-- Clipboard access is used only when you choose **Copy result**.
-- Download access is initiated only when you choose **Download .txt**.
+Text transformations run locally in the extension popup. The current MVP does not include analytics, advertising, account registration, remote scripts or network transmission of entered text. Clipboard writing and TXT download happen only when you choose those actions.
 
-Read [PRIVACY.md](PRIVACY.md) for the privacy statement.
+Read the full [TextKit Privacy Statement](PRIVACY.md).
 
 ## Roadmap
 
 - [x] Core text statistics and transformations
 - [x] Find and replace, copy and TXT export
-- [x] Local validation scripts and automated tests
-- [x] Brand assets and a search-friendly project landing page
+- [x] Automated validation and tests
+- [x] Logo, preview artwork and animated promo
+- [x] GitHub Actions package build
 - [ ] Keyboard shortcuts
-- [ ] Optional saved snippets with local-only storage
-- [ ] Import/export of user preferences
+- [ ] Optional saved snippets using local-only storage
+- [ ] Import/export preferences
 - [ ] Accessibility and cross-browser testing
-- [ ] Chrome Web Store release (after testing and review)
+- [ ] Chrome Web Store publication after testing and review
 
-Roadmap items are plans, not promises or current features.
+Roadmap items are planned, not current features or guarantees.
 
 ## Contributing
 
-Issues, bug reports, documentation improvements and pull requests are welcome. Keep the extension offline-first and dependency-light. Do not add analytics, remote code, or network transmission of user text. Run npm test and npm run check before opening a pull request.
+Bug reports, documentation improvements and pull requests are welcome. Keep the extension privacy-first and dependency-light. Do not add analytics, remote code or network transmission of user text. Run npm test and npm run check before submitting changes.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project links
 
-- Website / project page: https://itspsr.github.io/textkit/
+- Website: https://itspsr.github.io/textkit/
 - Source code: https://github.com/itspsr/textkit
+- Releases: https://github.com/itspsr/textkit/releases
 - Issues: https://github.com/itspsr/textkit/issues
 
 ## License
