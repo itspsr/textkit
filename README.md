@@ -93,6 +93,12 @@ npm run check
 
 [Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/itspsr/textkit/issues) · [MIT license](LICENSE)
 
+## First test
+
+Paste a spreadsheet column with duplicate entries and extra spaces. Trim the values before removing duplicates, then inspect the JSON output.
+
+[Browser support and installation](#browser-support-and-installation) · [Explore more projects by Pratik Kumar](https://itspsr.github.io/projects.html#start-here)
+
 ## Optional donation
 
 If you love my work and would like to support TextKit, you can leave a Bitcoin tip. Every feature is free for everyone.
